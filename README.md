@@ -8,7 +8,7 @@ While **Schematician's Goggles** are equipped:
 - Looking at any Aeronautics sublevel surfaces its **center of mass** and live **force vectors** (lift, drag, thrust, gravity, …) drawn on top of the contraption — like the Contraption Diagram, but in-world.
 - Create's own goggle HUD (stress, fluid content, etc.) is preserved.
 
-The goggles can be toggled in-hand (right-click) without unequipping.
+The goggles can be toggled in-hand (right-click) or via keybind without unequipping.
 
 ## Requirements
 
@@ -20,6 +20,19 @@ All required — Schematician is built around the Create / Aeronautics / Simulat
 - [Create: Aeronautics](https://github.com/Creators-of-Aeronautics/Simulated-Project) — the drafting-view shader is derived from Aeronautics' `outline_diagram` pipeline and the goggles recipe consumes Aviator's Goggles
 - [Simulated](https://github.com/Creators-of-Aeronautics/Simulated-Project) — supplies the Contraption Diagram used in the recipe; the force overlay mirrors its Contraption Diagram data path
 - [Sable](https://github.com/ryanhcode/sable) — sublevel / rigid-body framework Aeronautics is built on; the overlay reads force snapshots from its `ServerSubLevel`
+
+Optional:
+
+- [Curios](https://www.curseforge.com/minecraft/mc-mods/curios) — when installed, the goggles are also equippable in the Curios **head** slot. Every goggles check (drafting view, force overlay, HUD readout, Create's goggle HUD) treats a curio-slotted pair the same as a helmet-slotted one; the helmet slot wins if both are occupied. Equipping is data-driven (`data/curios/tags/item/head.json` + `data/schematician/curios/entities/players.json`); the only Curios-touching code is the equipped-item lookup in [`compat/CuriosCompat.java`](src/main/java/com/alexguha/schematician/compat/CuriosCompat.java), gated behind `ModList.isLoaded("curios")`.
+
+## Keybinds
+
+Two keybinds under the **Schematician** category in Controls, both **unbound by default** (Create-heavy packs leave few free letters — pick your own):
+
+| Keybind | Effect |
+| --- | --- |
+| Toggle Drafting View | Same as right-clicking the goggles in hand, but works while they're equipped (helmet or Curios slot). Sends a packet; the server flips the `drafting_view_enabled` component on whichever goggles it finds equipped. |
+| Toggle Force Readout | Client-only; same as `/schematician tooltip toggle`, echoed to the action bar. |
 
 ## Crafting
 
@@ -58,7 +71,7 @@ Client-side; works in single-player and on servers. Changes persist to `schemati
 
 | Command | Effect |
 | --- | --- |
-| `/schematician tooltip toggle` | Show or hide the HUD readout. |
+| `/schematician tooltip toggle` | Show or hide the HUD readout. Also available as the "Toggle Force Readout" keybind. |
 | `/schematician tooltip sigfigs on` / `off` | Round to integer/sig-figs (on) or show 2 decimal places (off). |
 | `/schematician tooltip sigfigs <0..12>` | Set the sig-fig count and ensure rounding is on. `0` = integer precision. |
 | `/schematician tooltip sigfigs` | Print the current setting. |

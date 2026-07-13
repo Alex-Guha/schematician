@@ -1,9 +1,12 @@
 package com.alexguha.schematician.net;
 
 import com.alexguha.schematician.Schematician;
+import com.alexguha.schematician.item.EquippedGoggles;
+import com.alexguha.schematician.item.SchematicianGogglesItem;
 import com.alexguha.schematician.net.server.ForceTrackingDispatcher;
 import com.alexguha.schematician.overlay.ForceOverlayClient;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
@@ -25,6 +28,20 @@ public final class SchematicianNetwork {
                 (payload, context) -> {
                     if (context.player() instanceof ServerPlayer serverPlayer) {
                         context.enqueueWork(() -> ForceTrackingDispatcher.handleSubscribe(serverPlayer, payload.subLevelId()));
+                    }
+                });
+
+        registrar.playToServer(
+                ToggleDraftingViewPacket.TYPE,
+                ToggleDraftingViewPacket.STREAM_CODEC,
+                (payload, context) -> {
+                    if (context.player() instanceof ServerPlayer serverPlayer) {
+                        context.enqueueWork(() -> {
+                            final ItemStack goggles = EquippedGoggles.find(serverPlayer);
+                            if (!goggles.isEmpty()) {
+                                SchematicianGogglesItem.toggleDraftingView(serverPlayer.level(), serverPlayer, goggles);
+                            }
+                        });
                     }
                 });
 

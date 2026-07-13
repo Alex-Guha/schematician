@@ -55,6 +55,15 @@ Wear Schematician's Goggles to see the world through a Create: Aeronautics draft
     ordering="NONE"
     side="BOTH"
 
+# Curios — optional. When present, the goggles are equippable in the Curios "head" slot and all
+# goggles checks (drafting view, force overlay, Create HUD) also look there.
+[[dependencies.${mod_id}]]
+    modId="curios"
+    type="optional"
+    versionRange="[9,)"
+    ordering="NONE"
+    side="BOTH"
+
 # Sable — physics/sublevel framework. Pulled transitively via Aeronautics already, but declared
 # explicitly so the force-overlay feature fails fast on a broken install.
 [[dependencies.${mod_id}]]

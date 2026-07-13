@@ -1,8 +1,7 @@
 package com.alexguha.schematician.overlay;
 
-import com.alexguha.schematician.Schematician;
-import com.alexguha.schematician.component.SchematicianDataComponents;
 import com.alexguha.schematician.config.SchematicianClientConfig;
+import com.alexguha.schematician.item.EquippedGoggles;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -20,8 +19,6 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import org.joml.Matrix4fStack;
@@ -498,10 +495,6 @@ public final class ForceOverlayRenderer {
     }
 
     private static boolean isWearingActiveGoggles(final LocalPlayer player) {
-        final ItemStack head = player.getItemBySlot(EquipmentSlot.HEAD);
-        if (!head.is(Schematician.SCHEMATICIANS_GOGGLES.asItem())) {
-            return false;
-        }
-        return head.getOrDefault(SchematicianDataComponents.DRAFTING_VIEW_ENABLED.get(), Boolean.TRUE);
+        return EquippedGoggles.isDraftingViewActive(player);
     }
 }

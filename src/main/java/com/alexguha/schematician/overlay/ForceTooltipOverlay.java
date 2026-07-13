@@ -1,8 +1,8 @@
 package com.alexguha.schematician.overlay;
 
 import com.alexguha.schematician.Schematician;
-import com.alexguha.schematician.component.SchematicianDataComponents;
 import com.alexguha.schematician.config.SchematicianClientConfig;
+import com.alexguha.schematician.item.EquippedGoggles;
 import dev.ryanhcode.sable.api.physics.force.ForceGroup;
 import dev.ryanhcode.sable.api.physics.force.ForceGroups;
 import dev.ryanhcode.sable.api.physics.force.QueuedForceGroup;
@@ -18,8 +18,6 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -189,8 +187,6 @@ public final class ForceTooltipOverlay {
     }
 
     private static boolean isWearingActiveGoggles(final LocalPlayer player) {
-        final ItemStack head = player.getItemBySlot(EquipmentSlot.HEAD);
-        if (!head.is(Schematician.SCHEMATICIANS_GOGGLES.asItem())) return false;
-        return head.getOrDefault(SchematicianDataComponents.DRAFTING_VIEW_ENABLED.get(), Boolean.TRUE);
+        return EquippedGoggles.isDraftingViewActive(player);
     }
 }

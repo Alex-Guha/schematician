@@ -23,9 +23,19 @@ public class SchematicianGogglesItem extends ArmorItem {
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
-        ItemStack stack = player.getItemInHand(hand);
-        boolean current = stack.getOrDefault(SchematicianDataComponents.DRAFTING_VIEW_ENABLED.get(), Boolean.TRUE);
-        boolean next = !current;
+        toggleDraftingView(level, player, player.getItemInHand(hand));
+
+        // Delegate to ArmorItem so right-click still equips when held in hand.
+        // The stack carries the new component value into the head slot.
+        return super.use(level, player, hand);
+    }
+
+    // Shared by right-click-in-hand (use above) and the toggle keybind's C2S packet handler.
+    // The component write is server-only; the client sees it via stack sync (equipment/curios/
+    // container, depending on where the stack lives). The sound is broadcast from the server;
+    // the client-side call is a no-op since the excepted player is null.
+    public static void toggleDraftingView(Level level, Player player, ItemStack stack) {
+        boolean next = !stack.getOrDefault(SchematicianDataComponents.DRAFTING_VIEW_ENABLED.get(), Boolean.TRUE);
 
         if (!level.isClientSide) {
             stack.set(SchematicianDataComponents.DRAFTING_VIEW_ENABLED.get(), next);
@@ -33,10 +43,6 @@ public class SchematicianGogglesItem extends ArmorItem {
 
         level.playSound(null, player.getX(), player.getY(), player.getZ(),
                 SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.PLAYERS, 0.4f, next ? 1.2f : 0.9f);
-
-        // Delegate to ArmorItem so right-click still equips when held in hand.
-        // The stack carries the new component value into the head slot.
-        return super.use(level, player, hand);
     }
 
     // The summary / condition / behaviour body lives in lang/en_us.json under

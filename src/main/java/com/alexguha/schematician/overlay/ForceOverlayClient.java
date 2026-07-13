@@ -1,8 +1,8 @@
 package com.alexguha.schematician.overlay;
 
 import com.alexguha.schematician.Schematician;
-import com.alexguha.schematician.component.SchematicianDataComponents;
 import com.alexguha.schematician.config.SchematicianClientConfig;
+import com.alexguha.schematician.item.EquippedGoggles;
 import com.alexguha.schematician.net.ForceSnapshotPacket;
 import com.alexguha.schematician.net.ForceSubscribePacket;
 import dev.ryanhcode.sable.Sable;
@@ -13,8 +13,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
@@ -225,11 +223,7 @@ public final class ForceOverlayClient {
     }
 
     private static boolean isWearingActiveGoggles(final LocalPlayer player) {
-        final ItemStack head = player.getItemBySlot(EquipmentSlot.HEAD);
-        if (!head.is(Schematician.SCHEMATICIANS_GOGGLES.asItem())) {
-            return false;
-        }
-        return head.getOrDefault(SchematicianDataComponents.DRAFTING_VIEW_ENABLED.get(), Boolean.TRUE);
+        return EquippedGoggles.isDraftingViewActive(player);
     }
 
     private static @Nullable UUID raycastTargetSubLevel(final LocalPlayer player) {

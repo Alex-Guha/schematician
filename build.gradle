@@ -45,6 +45,11 @@ repositories {
         name = "Sable"
         url = "https://maven.ryanhcode.dev/releases"
     }
+    // Curios (Illusive Soulworks) — optional wearable-slot integration.
+    maven {
+        name = "IllusiveSoulworks"
+        url = "https://maven.theillusivec4.top/"
+    }
 }
 
 base {
@@ -157,6 +162,15 @@ dependencies {
     // of Create's ItemDescription.Modifier (used by CreateCompat#registerGogglesTooltip). Resolved
     // transitively at runtime via Create, so no localRuntime entry needed.
     compileOnly("net.createmod.ponder:ponder-neoforge:${ponder_version}") {
+        transitive = false
+    }
+
+    // Curios — compileOnly against the api classifier. Optional integration: the goggles become
+    // equippable in the Curios "head" slot via data files (data/curios/tags/item/head.json +
+    // data/schematician/curios/entities/players.json — pure data, no code needed for equipping).
+    // The only code touching Curios classes is compat.CuriosCompat (the equipped-goggles lookup),
+    // gated behind ModList.isLoaded("curios") so the class never links without Curios installed.
+    compileOnly("top.theillusivec4.curios:curios-neoforge:${curios_version}:api") {
         transitive = false
     }
 

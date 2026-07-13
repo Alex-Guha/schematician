@@ -1,8 +1,8 @@
 package com.alexguha.schematician.drafting;
 
 import com.alexguha.schematician.Schematician;
-import com.alexguha.schematician.component.SchematicianDataComponents;
 import com.alexguha.schematician.config.SchematicianClientConfig;
+import com.alexguha.schematician.item.EquippedGoggles;
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.platform.Window;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -17,8 +17,6 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.ShaderInstance;
 import net.minecraft.client.renderer.texture.AbstractTexture;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.item.ItemStack;
 
 // Drafting-view post-process. Two-pass:
 //   1. Sample main FB (color + depth) + palette/dither textures via the drafting_view shader,
@@ -125,13 +123,6 @@ public final class DraftingViewHandler {
 
     private static boolean shouldRenderDraftingView() {
         final LocalPlayer player = Minecraft.getInstance().player;
-        if (player == null) {
-            return false;
-        }
-        final ItemStack head = player.getItemBySlot(EquipmentSlot.HEAD);
-        if (!head.is(Schematician.SCHEMATICIANS_GOGGLES.asItem())) {
-            return false;
-        }
-        return head.getOrDefault(SchematicianDataComponents.DRAFTING_VIEW_ENABLED.get(), Boolean.TRUE);
+        return player != null && EquippedGoggles.isDraftingViewActive(player);
     }
 }
