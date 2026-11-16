@@ -1,4 +1,10 @@
+<div align="center">
+
 # Schematician
+
+[![CurseForge Downloads](https://img.shields.io/curseforge/dt/1542643?style=flat-square&logo=curseforge&label=CurseForge&color=%23EB622B)](https://www.curseforge.com/minecraft/mc-mods/schematicians-goggles) [![Modrinth Downloads](https://img.shields.io/modrinth/dt/1ia4vWrJ?style=flat-square&logo=modrinth&label=Modrinth&color=%2300AF5C)](https://modrinth.com/mod/schematicians-goggles) ![Static Badge](https://img.shields.io/badge/License-MIT-blue?style=flat-square) [![Discord](https://img.shields.io/discord/1558244213487829002?style=flat-square&logo=discord)](https://discord.gg/R6jjbqnThA)
+
+</div>
 
 A drafting-view post-process **and** in-world physics overlay for Create: Aeronautics, gated behind a wearable item.
 
