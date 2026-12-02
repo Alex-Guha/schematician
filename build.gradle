@@ -188,6 +188,13 @@ dependencies {
         transitive = false
     }
 
+    // Simulated — compileOnly for SimulatedRegistrate's creative-tab lists (compat.SimulatedCompat
+    // puts the goggles in the Aeronautics section of Simulated's tab). Required at runtime via
+    // Aeronautics.
+    compileOnly("dev.simulated_team.simulated:simulated-neoforge-${minecraft_version}:${simulated_version}") {
+        transitive = false
+    }
+
     // Example optional mod dependency with JEI
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime
     // compileOnly "mezz.jei:jei-${mc_version}-common-api:${jei_version}"

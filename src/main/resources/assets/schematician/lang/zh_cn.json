@@ -1,5 +1,4 @@
 {
-  "itemGroup.schematician": "析图师",
   "item.schematician.schematicians_goggles": "析图师护目镜",
   "item.schematician.schematicians_goggles.tooltip.summary": "为看向的子维度显示带有_物理数据_的_图解_视图。也继承了穿戴时_飞行员护目镜的HUD_。",
   "item.schematician.schematicians_goggles.tooltip.condition1": "看向子维度时",

@@ -1,5 +1,4 @@
 {
-  "itemGroup.schematician": "Schematician",
   "item.schematician.schematicians_goggles": "Schematician's Goggles",
   "item.schematician.schematicians_goggles.tooltip.summary": "Displays a _schematic_ view with _physics data_ on viewed sublevels. Inherits the _Aviator goggle HUD_ while worn.",
   "item.schematician.schematicians_goggles.tooltip.condition1": "When looking at a sublevel",
